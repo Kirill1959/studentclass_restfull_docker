@@ -1,4 +1,16 @@
-const API_BASE_URL = 'http://localhost:8000/api/v1';
+const API_BASE_URL = (() => {
+    const { hostname, protocol } = window.location;
+
+    if (hostname.endsWith('-8080.app.github.dev')) {
+        const apiHostname = hostname.replace(
+            /-8080\.app\.github\.dev$/,
+            '-8000.app.github.dev'
+        );
+        return `${protocol}//${apiHostname}/api/v1`;
+    }
+
+    return 'http://localhost:8000/api/v1';
+})();
 
 document.addEventListener('DOMContentLoaded', () => {
     loadGroups();
